@@ -1,0 +1,121 @@
+.gnb {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 56px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.gnb-logo {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-h);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gnb-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.gnb-links a {
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.gnb-links a:hover {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+.gnb-links a.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  padding: 32px 24px;
+}
+
+.page h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.page-subtitle {
+  color: var(--text);
+  font-size: 14px;
+  margin: 0 0 32px;
+}
+
+.page-description {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.practice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.practice-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: box-shadow 0.2s;
+}
+
+.practice-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.practice-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.practice-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.exercise {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.exercise h3 {
+  margin: 0 0 12px;
+  color: var(--text-h);
+}
+
+.exercise p {
+  margin: 4px 0;
+}
+
+.highlight {
+  color: var(--accent);
+  font-weight: 600;
+}

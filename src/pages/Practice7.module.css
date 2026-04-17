@@ -1,0 +1,45 @@
+/* ─────────────────────────────────────────────
+   문제 3에서 사용하는 CSS Modules 클래스들
+   클래스명이 자동으로 고유하게 변환돼요!
+   ───────────────────────────────────────────── */
+
+.card {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: #fafafa;
+  transition: all 0.3s;
+}
+
+.card h4 {
+  margin: 0 0 8px;
+  color: #1f2937;
+}
+
+.card p {
+  margin: 4px 0;
+  color: #6b7280;
+}
+
+.cardHighlighted {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.moduleBtn {
+  padding: 10px 24px;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  background-color: white;
+  color: #3b82f6;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.moduleBtn:hover {
+  background-color: #3b82f6;
+  color: white;
+}
