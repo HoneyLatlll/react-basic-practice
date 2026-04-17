@@ -9,8 +9,8 @@
 // src/components/practice3/ 폴더에 각 컴포넌트 파일을 직접 만들어보세요!
 // (문제 3에서 사용합니다)
 
-// import BlogHeader from '../../components/practice3/BlogHeader';
-// import BlogFooter from '../../components/practice3/BlogFooter';
+// import BlogHeader from '../components/practice3/BlogHeader';
+// import BlogFooter from '../components/practice3/BlogFooter';
 
 function Practice3() {
   return (
