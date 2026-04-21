@@ -51,9 +51,9 @@ function Problem1() {
       <div style={{ display: "flex", gap: "8px" }}>
         {/* TODO 1-3: 각 버튼의 onClick에 setCount를 사용해서 */}
         {/* count 값을 변경하는 함수를 연결하세요 */}
-        <button onClick={() => setCount(count - 1)}>-1</button>
+        <button onClick={() => setCount((prev) => prev - 1)}>-1</button>
         <button onClick={() => setCount(0)}>초기화</button>
-        <button onClick={() => setCount(count + 1)}>+1</button>
+        <button onClick={() => setCount((prev) => prev + 1)}>+1</button>
       </div>
 
       {/* 기대 결과: +1 누르면 1, 2, 3... / -1 누르면 감소 / 초기화 누르면 0 */}
@@ -81,12 +81,12 @@ function Problem2() {
       {/* TODO 2-3: 버튼 클릭 시 isVisible을 반대로 토글하세요 */}
       {/* HINT: setIsVisible(prev => !prev) */}
       <button onClick={() => setIsVisible((prev) => !prev)}>
-        {isVisible ? "내용보기" : "내용숨기기"}
+        {isVisible ? "내용숨기기" : "내용보기"}
       </button>
 
       {/* TODO 2-4: isVisible이 true일 때만 아래 div를 보여주세요 */}
       {/* HINT: 삼항 연산자 또는 && 연산자를 사용하세요 */}
-      {isVisible && (
+      {isVisible ? (
         <div
           style={{
             marginTop: "12px",
@@ -98,7 +98,7 @@ function Problem2() {
           <p>짠! 숨겨진 내용이 보여요!</p>
           <p>토글 버튼으로 보이기/숨기기를 할 수 있어요.</p>
         </div>
-      )}
+      ) : null}
       <div style={{ marginTop: "16px" }}>
         {/* TODO 2-5: 버튼 클릭 시 isDarkMode를 토글하세요 */}
         {/* 버튼 텍스트도 isDarkMode에 따라 변경하세요 */}
@@ -109,12 +109,15 @@ function Problem2() {
         {/* TODO 2-6: isDarkMode 값에 따라 아래 div 스타일을 변경하세요 */}
         {/* isDarkMode가 true면: background '#1a1a2e', color 'white' */}
         {/* isDarkMode가 false면: background 'white', color 'black' */}
+
         <div
           style={{
             marginTop: "8px",
             padding: "16px",
             borderRadius: "8px",
             border: "1px solid var(--border)",
+            backgroundColor: isDarkMode ? "#1a1a2e" : "white",
+            color: isDarkMode ? "white" : "black",
           }}
         >
           <p>이 영역의 스타일이 바뀌어요!</p>
@@ -348,6 +351,12 @@ function Problem5() {
           나이 +1
         </button>
 
+        <button
+          onClick={() => setProfile({ ...profile, age: profile.age - 1 })}
+        >
+          나이 -1
+        </button>
+
         {/* TODO 5-3: 버튼 클릭 시 job을 "개발자"로 변경하세요 */}
         <button onClick={() => setProfile({ ...profile, job: "개발자" })}>
           취업 성공! (개발자)
@@ -412,10 +421,17 @@ function Problem6() {
   // HINT: setTodos(todos.map(todo => todo.id === id ? { ...todo, done: !todo.done } : todo))
   function toggleTodo(id) {
     // 여기에 코드를 작성하세요
+    // setTodos(
+    //   todos.map((todo) =>
+    //     todo.id === id ? { ...todo, done: !todo.done } : todo,
+    //   ),
+    // );
     setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, done: !todo.done } : todo,
-      ),
+      todos.map((pretodo) => {
+        return pretodo.id === id
+          ? { ...pretodo, done: !pretodo.done }
+          : pretodo;
+      }),
     );
   }
 
