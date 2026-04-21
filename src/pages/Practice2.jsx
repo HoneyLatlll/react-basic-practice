@@ -2,14 +2,16 @@ function Practice2() {
   return (
     <div className="page">
       <h1>실습 2: JSX에서 JavaScript 사용하기</h1>
-      <p className="page-subtitle">챕터 3. JSX에서 JavaScript 사용하기 학습 후</p>
+      <p className="page-subtitle">
+        챕터 3. JSX에서 JavaScript 사용하기 학습 후
+      </p>
 
       <Problem1 />
-      <hr style={{ margin: '32px 0' }} />
+      <hr style={{ margin: "32px 0" }} />
       <Problem2 />
-      <hr style={{ margin: '32px 0' }} />
+      <hr style={{ margin: "32px 0" }} />
       <Problem3 />
-      <hr style={{ margin: '32px 0' }} />
+      <hr style={{ margin: "32px 0" }} />
       <Problem4 />
     </div>
   );
@@ -22,11 +24,11 @@ function Practice2() {
 // JSX 안에 표시하는 연습이에요.
 // ─────────────────────────────────────────────
 function Problem1() {
-  const title = '나의 자기소개';
+  const title = "나의 자기소개";
   const user = {
-    name: '김코딩',
+    name: "김코딩",
     age: 25,
-    job: '프론트엔드 개발자',
+    job: "프론트엔드 개발자",
   };
 
   return (
@@ -34,13 +36,13 @@ function Problem1() {
       <h3>문제 1: 변수와 객체를 JSX에 표시하기</h3>
 
       {/* TODO 1-1: 아래 h4 태그 안에 title 변수를 중괄호로 표시하세요 */}
-      <h4>여기에 제목을 표시하세요</h4>
+      <h4>제목: {title}</h4>
 
       {/* TODO 1-2: 아래 p 태그들에 user 객체의 속성을 표시하세요 */}
       {/* HINT: 객체 속성은 점(.) 표기법으로 접근해요 (예: user.name) */}
-      <p>이름: 여기에 이름</p>
-      <p>나이: 여기에 나이세</p>
-      <p>직업: 여기에 직업</p>
+      <p>이름: {user.name}</p>
+      <p>나이: {user.age}</p>
+      <p>직업: {user.job}</p>
 
       {/* 기대 결과: */}
       {/* 이름: 김코딩 */}
@@ -66,11 +68,11 @@ function Problem2() {
 
       {/* TODO 2-1: 삼항 연산자를 사용해서 */}
       {/* isLoggedIn이 true면 "환영합니다!" / false면 "로그인해주세요"를 표시하세요 */}
-      <p>여기에 조건부 메시지</p>
+      <p>{isLoggedIn ? "환영합니다" : "로그인해주세요"}</p>
 
       {/* TODO 2-2: 삼항 연산자를 사용해서 */}
       {/* score가 80 이상이면 "합격" / 미만이면 "불합격"을 표시하세요 */}
-      <p>결과: 여기에 합격/불합격</p>
+      <p>결과: {score >= 80 ? "합격" : "불합격"}</p>
 
       {/* 기대 결과 (현재 값 기준): */}
       {/* 환영합니다! */}
@@ -93,6 +95,16 @@ function Problem2() {
 // 그 외에는 'D'를 반환하세요
 function getGrade(score) {
   // 여기에 코드를 작성하세요
+  if (score >= 90) {
+    return "A";
+  }
+  if (score >= 80) {
+    return "B";
+  }
+  if (score >= 70) {
+    return "C";
+  }
+  return "D";
 }
 
 // TODO 3-2: getGradeEmoji 함수를 완성하세요
@@ -102,14 +114,24 @@ function getGrade(score) {
 // 그 외에는 '📚'를 반환하세요
 function getGradeEmoji(grade) {
   // 여기에 코드를 작성하세요
+  switch (grade) {
+    case "A":
+      return "🎉";
+    case "B":
+      return "👍";
+    case "C":
+      return "💪";
+    default:
+      return "📚";
+  }
 }
 
 function Problem3() {
   const students = [
-    { name: '김철수', score: 95 },
-    { name: '이영희', score: 82 },
-    { name: '박민수', score: 67 },
-    { name: '정수진', score: 73 },
+    { name: "김철수", score: 95 },
+    { name: "이영희", score: 82 },
+    { name: "박민수", score: 67 },
+    { name: "정수진", score: 73 },
   ];
 
   return (
@@ -123,6 +145,8 @@ function Problem3() {
         <p key={student.name}>
           {student.name}: {student.score}점
           {/* TODO: 여기에 " - 등급: A 🎉" 형태로 등급과 이모지를 추가하세요 */}
+          - 등급:{getGrade(student.score)}
+          {getGradeEmoji(getGrade(student.score))}
         </p>
       ))}
 
@@ -143,11 +167,11 @@ function Problem3() {
 // ─────────────────────────────────────────────
 function Problem4() {
   const todos = [
-    { id: 1, text: '리액트 공부하기', done: true },
-    { id: 2, text: '점심 먹기', done: true },
-    { id: 3, text: '운동하기', done: false },
-    { id: 4, text: '프로젝트 과제', done: false },
-    { id: 5, text: '일기 쓰기', done: false },
+    { id: 1, text: "리액트 공부하기", done: true },
+    { id: 2, text: "점심 먹기", done: true },
+    { id: 3, text: "운동하기", done: false },
+    { id: 4, text: "프로젝트 과제", done: false },
+    { id: 5, text: "일기 쓰기", done: false },
   ];
 
   return (
@@ -160,12 +184,25 @@ function Problem4() {
         {/* 각 항목을 <li> 태그로 표시하세요 */}
         {/* done이 true인 항목은 텍스트 앞에 "✅ "를, false면 "⬜ "를 붙이세요 */}
         {/* HINT: key에는 각 항목의 id를 사용하세요 (index 말고!) */}
+        {todos.map((todo) => {
+          return (
+            <li key={todo.id}>
+              {todo.done ? "✅ " : "⬜"}
+              {todo.text}
+            </li>
+          );
+        })}
       </ul>
 
       <h4>아직 안 한 일</h4>
       <ul>
         {/* TODO 4-2: filter로 done이 false인 항목만 골라서 표시하세요 */}
         {/* HINT: .filter(...).map(...) 체이닝을 사용하세요 */}
+        {todos
+          .filter((todo) => todo.done === false)
+          .map((todo) => {
+            return <li key={todo.id}>⬜{todo.text}</li>;
+          })}
       </ul>
 
       {/* 기대 결과 (전체 할 일 목록): */}
